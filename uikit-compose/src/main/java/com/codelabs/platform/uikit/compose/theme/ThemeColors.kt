@@ -1,0 +1,93 @@
+package com.codelabs.platform.uikit.compose.theme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+internal val LightColors = lightColorScheme(
+    primary = Color(0xFF066B9E),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFD9EFFB),
+    onPrimaryContainer = Color(0xFF065D8C),
+    inversePrimary = Color(0xFF73D1FC),
+    secondary = Color(0xFF405D74),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDDEBF5),
+    onSecondaryContainer = Color(0xFF1D4059),
+    tertiary = Color(0xFF0A665C),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFD1F4EC),
+    onTertiaryContainer = Color(0xFF075247),
+    background = Color(0xFFF4F7FA),
+    onBackground = Color(0xFF13253A),
+    surface = Color.White,
+    onSurface = Color(0xFF13253A),
+    surfaceVariant = Color(0xFFE9F0F5),
+    onSurfaceVariant = Color(0xFF526579),
+    inverseSurface = Color(0xFF192632),
+    inverseOnSurface = Color(0xFFEAF2F9),
+    surfaceDim = Color(0xFFDDE6EE),
+    surfaceBright = Color.White,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFF8FAFC),
+    surfaceContainer = Color(0xFFF0F5F9),
+    surfaceContainerHigh = Color(0xFFE9F0F5),
+    surfaceContainerHighest = Color(0xFFE2EAF1),
+    outline = Color(0xFF8294A6),
+    outlineVariant = Color(0xFFDDE6EE),
+    error = Color(0xFFB43B3B),
+    onError = Color.White,
+    errorContainer = Color(0xFFFCE7E7),
+    onErrorContainer = Color(0xFFB43B3B),
+)
+
+internal val DarkColors = darkColorScheme(
+    primary = Color(0xFF73D1FC),
+    onPrimary = Color(0xFF092B40),
+    primaryContainer = Color(0xFF164159),
+    onPrimaryContainer = Color(0xFFB2E5FF),
+    inversePrimary = Color(0xFF066B9E),
+    secondary = Color(0xFFA8C6DD),
+    onSecondary = Color(0xFF1B3447),
+    secondaryContainer = Color(0xFF28465C),
+    onSecondaryContainer = Color(0xFFD6E9F6),
+    tertiary = Color(0xFF86DBC9),
+    onTertiary = Color(0xFF07392F),
+    tertiaryContainer = Color(0xFF184C43),
+    onTertiaryContainer = Color(0xFFB7F2E4),
+    background = Color(0xFF101922),
+    onBackground = Color(0xFFEAF2F9),
+    surface = Color(0xFF192632),
+    onSurface = Color(0xFFEAF2F9),
+    surfaceVariant = Color(0xFF223342),
+    onSurfaceVariant = Color(0xFFA7B9CB),
+    inverseSurface = Color(0xFFEAF2F9),
+    inverseOnSurface = Color(0xFF192632),
+    surfaceDim = Color(0xFF101922),
+    surfaceBright = Color(0xFF344655),
+    surfaceContainerLowest = Color(0xFF0D151D),
+    surfaceContainerLow = Color(0xFF16212C),
+    surfaceContainer = Color(0xFF192632),
+    surfaceContainerHigh = Color(0xFF223342),
+    surfaceContainerHighest = Color(0xFF2D4051),
+    outline = Color(0xFF6B8296),
+    outlineVariant = Color(0xFF314555),
+    error = Color(0xFFFFABAB),
+    onError = Color(0xFF560F18),
+    errorContainer = Color(0xFF4C2B32),
+    onErrorContainer = Color(0xFFFFABAB),
+)
+
+internal val LightStatusColors = UiKitStatusColors(
+    successContainer = Color(0xFFE2F4E9),
+    onSuccessContainer = Color(0xFF16734F),
+    warningContainer = Color(0xFFFFF1D8),
+    onWarningContainer = Color(0xFF9A5B06),
+)
+
+internal val DarkStatusColors = UiKitStatusColors(
+    successContainer = Color(0xFF1A3E33),
+    onSuccessContainer = Color(0xFF82DFB1),
+    warningContainer = Color(0xFF493821),
+    onWarningContainer = Color(0xFFF7CE82),
+)

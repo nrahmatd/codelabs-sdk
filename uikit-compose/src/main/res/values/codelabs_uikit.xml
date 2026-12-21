@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="codelabs_uikit_basicMediumGrey">#8C96A2</color>
+    <color name="codelabs_uikit_grey_background2">#8CDDDDDD</color>
+    <string name="codelabs_uikit_clear_search">Clear search</string>
+    <string name="codelabs_uikit_close_search">Close search</string>
+    <string name="codelabs_uikit_close">Close</string>
+    <string name="codelabs_uikit_back">Back</string>
+    <string name="codelabs_uikit_show_password">Show password</string>
+    <string name="codelabs_uikit_hide_password">Hide password</string>
+    <string name="codelabs_uikit_desc_filter_icon">Filter</string>
+    <string name="codelabs_uikit_prev_text_amount_sample">500.000</string>
+    <string name="codelabs_uikit_prev_text_basic_usage_static">1. Basic Usage (Static)</string>
+    <string name="codelabs_uikit_prev_text_content_click_me_ripple_effect">Click Me! (There is a ripple effect)</string>
+    <string name="codelabs_uikit_prev_text_content_static_card">This is a simple static card.\nThere is no click action here.</string>
+    <string name="codelabs_uikit_prev_text_id_sample">SLA-12394</string>
+    <string name="codelabs_uikit_prev_text_named_sample">Sample Account</string>
+    <string name="codelabs_uikit_prev_text_super_complex_title">4. Super Complex (Dual-Tone Header)</string>
+    <string name="codelabs_uikit_prev_text_title_clickable_version_with_ripple">2. Clickable Version (With Ripple)</string>
+    <string name="codelabs_uikit_prev_text_title_medium_complexity">3. Medium Complexity Implementation (Salesman Style)</string>
+    <string name="codelabs_uikit_prev_text_today_target">Today\'s Target</string>
+    <string name="codelabs_uikit_prev_text_total_visit">24</string>
+    <string name="codelabs_uikit_prev_text_total_visits">Total Visits</string>
+    <string name="codelabs_uikit_text_desc_open_search">Open Search</string>
+    <string name="codelabs_uikit_text_no_attachment">There\'s no Attachment in this document</string>
+    <string name="codelabs_uikit_text_retry">Retry</string>
+</resources>

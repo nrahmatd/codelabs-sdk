@@ -1,0 +1,30 @@
+# Consumer onboarding
+
+## Choose artifacts
+
+| Artifact | Purpose | Pulls Android or native runtime |
+| --- | --- | --- |
+| `billing-core` | Purchase DTOs, entitlement union and durable Lifetime policy | No |
+| `billing-play` | One process-scoped Play Billing client and Activity-bound launch | Android only |
+| `tool-core` | Typed, user-initiated execution with cancellation and time limits | No |
+| `ai-core` | Inference contracts | No |
+| `ai-runtime-litertlm` | LiteRT-LM lifecycle, streamed inference and GPU/CPU choice | Android and JNI |
+| `uikit-compose` | [Theme and reusable Compose components](uikit-compose.md) | Android and Compose |
+
+Generate a local Maven candidate with `gradlew.bat publishAllPublicationsToCandidateRepository`. Point the host at `build/candidate-maven`. An independent consumer can build from the published artifacts alone.
+
+For composite development, add `includeBuild("<SDK source directory>")` to the host settings. When the host Android Gradle plugin differs from the SDK default, add `-PcodelabsSdkAgpVersion=<host version>`. Keep normal standalone publication on the SDK default.
+
+The JVM-only sample shows how a future product can resolve just the pure artifacts. Run from the SDK root on Windows:
+
+```powershell
+.\gradlew.bat -p samples/jvm-consumer "-PplatformMavenDir=<absolute candidate-maven path>" test
+```
+
+## Host responsibilities
+
+Declare products, feature IDs, the purchase trust policy, and private persistence in the consuming app. Observe Play state before restoring rights. Only the non-consumable owner calls local acknowledgment. A host that verifies purchases on a server keeps its intents, acknowledgments and verified entitlements there.
+
+Require an explicit user action before running a device-facing utility. Limit concurrency and clamp timeouts. A host still owns permissions, allowed targets, existing probe implementation, and interpretation. Do not expose arbitrary commands to model inputs.
+
+Put the AI runtime AAR only in the host's optional delivery module. Keep domain tools, model catalog, digest verification and private ownership checks in the host. Use `LocalInferenceEngine` for typed inference. A bridge that passes LiteRT tool providers must independently authorize their parameters and scope. Verify the actual runtime on supported devices before exposing a new AI action.

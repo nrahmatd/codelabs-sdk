@@ -1,0 +1,31 @@
+# Changelog
+
+## 0.1.5
+
+- Implement the shared Material 3 color, type and shape systems, adaptive spacing, status colors and a minimum 48 dp touch target.
+- Add reusable diagnostic UI atoms, molecules and organisms. Standardize header, checkbox, action and sheet behavior for consuming apps.
+- Use the core Material icon artifact and local vectors for the remaining icons.
+
+## 0.1.4
+
+- Add Codelabs helpers for rich text and URI classification. Derive loading shimmer colors from the active Material theme.
+- Document foundation tokens and component requirements for the next UI kit iteration.
+
+## 0.1.3
+
+- Add the optional `uikit-compose` AAR with a Material 3 theme, controls, forms, paging, tables and feedback components.
+
+## 0.1.2
+
+- Require a successful durable Lifetime grant write before acknowledging a purchase, including replays after disk write failures.
+
+## 0.1.1
+
+- Update the optional LiteRT-LM runtime to 0.18.1 for the Qwen 2.5 catalog model and build with Kotlin 2.3.21.
+- Keep the Billing, tools, and public inference contracts compatible with 0.1.0.
+
+## 0.1.0 — local candidate
+
+- Added the Play Billing transport and non-consumable Lifetime processing. Added typed subscriptions that delegate verification and acknowledgment to the host server.
+- Added bounded execution for explicitly triggered tools.
+- Added the optional LiteRT-LM runtime and JVM inference contracts. Host apps retain tool policy, model choice, feature entitlements and delivery UI.

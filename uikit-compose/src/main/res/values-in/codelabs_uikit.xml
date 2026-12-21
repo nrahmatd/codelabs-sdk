@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codelabs_uikit_clear_search">Hapus pencarian</string>
+    <string name="codelabs_uikit_close_search">Tutup pencarian</string>
+    <string name="codelabs_uikit_close">Tutup</string>
+    <string name="codelabs_uikit_back">Kembali</string>
+    <string name="codelabs_uikit_show_password">Tampilkan kata sandi</string>
+    <string name="codelabs_uikit_hide_password">Sembunyikan kata sandi</string>
+    <string name="codelabs_uikit_desc_filter_icon">Filter</string>
+    <string name="codelabs_uikit_prev_text_amount_sample">500.000</string>
+    <string name="codelabs_uikit_prev_text_basic_usage_static">1. Penggunaan Dasar (Statis)</string>
+    <string name="codelabs_uikit_prev_text_content_click_me_ripple_effect">Klik Saya! (Ada efek riak)</string>
+    <string name="codelabs_uikit_prev_text_content_static_card">Ini adalah kartu statis sederhana.\nTidak ada aksi klik di sini.</string>
+    <string name="codelabs_uikit_prev_text_id_sample">SLA-12394</string>
+    <string name="codelabs_uikit_prev_text_named_sample">Contoh Akun</string>
+    <string name="codelabs_uikit_prev_text_super_complex_title">4. Super Kompleks (Header Dua Warna)</string>
+    <string name="codelabs_uikit_prev_text_title_clickable_version_with_ripple">2. Versi yang Dapat Diklik (Dengan Efek Riak)</string>
+    <string name="codelabs_uikit_prev_text_title_medium_complexity">3. Implementasi Kompleksitas Sedang (Gaya Salesman)</string>
+    <string name="codelabs_uikit_prev_text_today_target">Target Hari Ini</string>
+    <string name="codelabs_uikit_prev_text_total_visit">24</string>
+    <string name="codelabs_uikit_prev_text_total_visits">Total Kunjungan</string>
+    <string name="codelabs_uikit_text_desc_open_search">Buka Pencarian</string>
+    <string name="codelabs_uikit_text_no_attachment">Tidak ada Lampiran dalam dokumen ini</string>
+    <string name="codelabs_uikit_text_retry">Coba Lagi</string>
+</resources>

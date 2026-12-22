@@ -1,6 +1,6 @@
 # Compose UI kit
 
-`com.codelabs.platform:uikit-compose:0.1.8` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
+`com.codelabs.platform:uikit-compose:0.1.9` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
 
 The [foundation specification](uikit-foundation.md) records the SDK review, implemented tokens and checks for consumer apps.
 
@@ -10,7 +10,7 @@ Publish to the SDK's local Maven repository with `./gradlew :uikit-compose:publi
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:uikit-compose:0.1.8")
+    implementation("com.codelabs.platform:uikit-compose:0.1.9")
 }
 ```
 
@@ -39,6 +39,16 @@ The packages follow atomic design.
 - `ui.templates.dialog` contains reusable sheets and dialogs. The host provides pages, user-facing copy, navigation, state and business rules.
 
 The host supplies text, business state, and callbacks. For remote `ImageSource.Url` images, configure Coil 3 with a network fetcher in the host, for example `io.coil-kt.coil3:coil-network-okhttp:3.1.0`, and declare internet access in the host manifest. Drawable sources work with the AAR alone.
+
+## Host-controlled inputs and chrome (0.1.9)
+
+- `CenteredHeaderBar` is the centered counterpart of `HeaderBar`. The back button appears only when `onNavigateBack` is set.
+- `PlaceholderSearchField` shows a placeholder, runs `onSearch` on the keyboard action and accepts its own clear handler and description.
+- `ToggleChip` and `SegmentedChoiceRow` hold no selection state. Update the value you pass in from their callbacks.
+- `SelectableListItem` is a single-choice row. `ContentDialog` takes custom content and optional dismiss and confirm actions.
+- `LinearLoadingBar` is the indeterminate bar. Use `LinearProgressIndicator` when the progress value is known.
+
+Pass your own localized strings for text and content descriptions.
 
 ## Codelabs utilities
 

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LinearProgressIndicator as MaterialLinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,4 +33,10 @@ fun LinearProgressIndicator(
                 .height(MaterialTheme.dimens.distance10dp)
         )
     }
+}
+
+/** Indeterminate full-width bar for work without a known progress value. */
+@Composable
+fun LinearLoadingBar(modifier: Modifier = Modifier) {
+    MaterialLinearProgressIndicator(modifier = modifier.fillMaxWidth())
 }

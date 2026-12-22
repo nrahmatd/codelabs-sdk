@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- Add to `uikit-compose`: `CenteredHeaderBar`, `PlaceholderSearchField`, `ToggleChip`, `SegmentedChoiceRow`, `SelectableListItem`, `ContentDialog` and `LinearLoadingBar`.
+- Add Compose instrumentation tests for them. The changes are additive; existing APIs are unchanged and no new strings are needed.
+
 ## 0.1.8
 
 - Add controlled `SwitchRow` molecule under `ui.molecules.toggle` with a single 48 dp+ `Role.Switch` toggleable row target, optional description, enabled state, `contentPadding` applied inside the toggle target, semantic Material colors, and light/dark previews.

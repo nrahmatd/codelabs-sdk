@@ -50,7 +50,7 @@ fun OtpTextField(
     onDelete: () -> Unit = {}
 ) {
     var otpValues by remember { mutableStateOf(List(otpLength) { "" }) }
-    val focusRequesters = List(otpLength) { FocusRequester() }
+    val focusRequesters = remember(otpLength) { List(otpLength) { FocusRequester() } }
 
     Column(
         modifier = Modifier.fillMaxWidth(),

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+- Add controlled `SwitchRow` molecule under `ui.molecules.toggle` with a single 48 dp+ `Role.Switch` toggleable row target, optional description, enabled state, `contentPadding` applied inside the toggle target, semantic Material colors, and light/dark previews.
+- Add `LoadingOverlay` molecule under `ui.molecules` reusing `LoadingIndicator`, consuming pointer input over underlying content, exposing polite live-region message semantics, and defaulting to a high-contrast theme background scrim.
+- Fix `OtpTextField` to remember one `FocusRequester` per `otpLength`, so a changed length no longer reuses a stale list.
+- Add Compose foundation tests for `SwitchRow` and `LoadingOverlay` and update `docs/uikit-compose.md` to version `0.1.8`.
+
 ## 0.1.7
 
 - Build with Gradle 9.9.4, AGP 9.5.3 and Kotlin 2.5.0.

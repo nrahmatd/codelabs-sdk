@@ -1,6 +1,6 @@
 # Compose UI kit
 
-`com.codelabs.platform:uikit-compose:0.1.5` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
+`com.codelabs.platform:uikit-compose:0.1.8` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
 
 The [foundation specification](uikit-foundation.md) records the SDK review, implemented tokens and checks for consumer apps.
 
@@ -10,7 +10,7 @@ Publish to the SDK's local Maven repository with `./gradlew :uikit-compose:publi
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:uikit-compose:0.1.5")
+    implementation("com.codelabs.platform:uikit-compose:0.1.8")
 }
 ```
 
@@ -34,7 +34,7 @@ Call `CodelabsUiKitTheme` inside the host theme to reuse its palette. Omit `colo
 The packages follow atomic design.
 
 - `ui.atoms` contains buttons, status badges, images and progress indicators, including `CircularProgressRing`.
-- `ui.molecules` composes atoms into `SectionHeader`, `MetricCard`, `ActionTile`, `DetailRow`, `StatePanel`, notices and labeled checkbox rows.
+- `ui.molecules` composes atoms into `SectionHeader`, `MetricCard`, `ActionTile`, `DetailRow`, `StatePanel`, `LoadingOverlay`, notices, labeled checkbox rows, and `SwitchRow` (`ui.molecules.toggle`).
 - `ui.organisms` contains `HeaderBar`, controlled `SearchField`, `ScrollableTabs`, forms, tables and lists.
 - `ui.templates.dialog` contains reusable sheets and dialogs. The host provides pages, user-facing copy, navigation, state and business rules.
 

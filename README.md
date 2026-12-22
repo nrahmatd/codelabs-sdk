@@ -10,6 +10,8 @@ Client-only non-consumable hosts can use `queryVerifiedInApp` with a `GooglePlay
 
 `uikit-compose` is an optional Jetpack Compose Material 3 library. It provides reusable controls, layout and feedback components with host-configurable colors, typography and dimensions. See [UI kit integration](docs/uikit-compose.md).
 
+`analytics-core` and `analytics-firebase` (`0.1.6`) provide analytics contracts, GA4 validation, Pro funnel helpers, and an optional Firebase adapter wrapping a host-provided `FirebaseAnalytics` instance. See [Analytics](docs/analytics.md).
+
 Run `./gradlew test verifyCapabilityBoundaries publishAllPublicationsToCandidateRepository` or use `gradlew.bat` on Windows. Maven artifacts are written to `build/candidate-maven`. Consumers pin group `com.codelabs.platform`, and can opt into composite development.
 
-[Consumer onboarding](docs/consumer-onboarding.md) · [Runtime and model delivery](docs/runtime-model-delivery.md)
+[Consumer onboarding](docs/consumer-onboarding.md) · [Analytics](docs/analytics.md) · [Runtime and model delivery](docs/runtime-model-delivery.md)

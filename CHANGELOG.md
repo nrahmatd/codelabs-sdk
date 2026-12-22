@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Add pure Kotlin/JVM `analytics-core` with `AnalyticsClient`, `NoOpAnalytics`, `ValidatingAnalyticsClient` (enforcing GA4 event, parameter, screen, and user-property rules without leaking values), and Pro funnel helpers (`logPaywallView`, `logPurchaseClick`, `setProStatus`).
+- Add Android library `analytics-firebase` (minSdk 24) with `FirebaseAnalyticsClient` wrapping a host-provided `FirebaseAnalytics` instance and an empty manifest.
+- Keep existing module APIs and behavior unchanged.
+
 ## 0.1.5
 
 - Implement the shared Material 3 color, type and shape systems, adaptive spacing, status colors and a minimum 48 dp touch target.

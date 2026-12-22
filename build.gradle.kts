@@ -6,7 +6,7 @@ plugins {
 
 allprojects {
     group = "com.codelabs.platform"
-    version = "0.1.5"
+    version = "0.1.6"
 }
 
 tasks.register("verifyCapabilityBoundaries") {
@@ -16,7 +16,9 @@ tasks.register("verifyCapabilityBoundaries") {
         "tool-core" to emptySet(),
         "ai-core" to emptySet(),
         "ai-runtime-litertlm" to setOf("ai-core"),
-        "uikit-compose" to emptySet()
+        "uikit-compose" to emptySet(),
+        "analytics-core" to emptySet(),
+        "analytics-firebase" to setOf("analytics-core")
     )
     doLast {
         for ((name, allowed) in allowedProjectDependencies) {
@@ -28,8 +30,10 @@ tasks.register("verifyCapabilityBoundaries") {
 
             val forbiddenStore = declared.any { it.group == "com.android.billingclient" }
             val forbiddenRuntime = declared.any { it.group == "com.google.ai.edge.litertlm" }
+            val forbiddenFirebase = declared.any { it.group == "com.google.firebase" }
             check(!forbiddenStore || name == "billing-play") { "Unexpected Play dependency in $name" }
             check(!forbiddenRuntime || name == "ai-runtime-litertlm") { "Unexpected native dependency in $name" }
+            check(!forbiddenFirebase || name == "analytics-firebase") { "Unexpected Firebase dependency in $name" }
         }
     }
 }

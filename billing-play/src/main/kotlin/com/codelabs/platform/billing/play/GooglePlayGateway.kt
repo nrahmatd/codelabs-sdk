@@ -134,7 +134,9 @@ class GooglePlayGateway(context: Context, enablePrepaidSubscriptions: Boolean = 
         val result = queryPurchases(product.type)
         if (!result.isSuccess) return StoreQuery(result.code)
         return withContext(Dispatchers.Default) {
-            val candidates = result.items.filter { product.id in it.products }
+            val candidates = result.items.filter { purchase ->
+                purchase.productsList.any { it.productId == product.id }
+            }
             if (candidates.any { !verifier.verifies(it.originalJson, it.signature) }) {
                 return@withContext StoreQuery(StoreCode.ERROR)
             }
@@ -225,7 +227,7 @@ class GooglePlayGateway(context: Context, enablePrepaidSubscriptions: Boolean = 
 
     private fun Purchase.toObservation() = PurchaseObservation(
         packageName = packageName,
-        products = products.toList(),
+        products = productsList.map { it.productId },
         state = when (purchaseState) {
             Purchase.PurchaseState.PURCHASED -> PurchaseState.PURCHASED
             Purchase.PurchaseState.PENDING -> PurchaseState.PENDING
@@ -234,7 +236,7 @@ class GooglePlayGateway(context: Context, enablePrepaidSubscriptions: Boolean = 
         token = purchaseToken,
         acknowledged = isAcknowledged,
         orderId = orderId,
-        autoRenewing = isAutoRenewing,
+        autoRenewing = productsList.any { it.isAutoRenewing == true },
         purchaseTimeMs = purchaseTime,
         obfuscatedAccountId = accountIdentifiers?.obfuscatedAccountId,
         obfuscatedProfileId = accountIdentifiers?.obfuscatedProfileId

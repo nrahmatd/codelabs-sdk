@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.codelabs.platform.uikit"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     resourcePrefix = "codelabs_uikit_"
 
     defaultConfig {

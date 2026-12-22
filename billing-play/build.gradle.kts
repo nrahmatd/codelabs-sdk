@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.codelabs.platform.billing.play"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig { minSdk = 24 }
 
     compileOptions {

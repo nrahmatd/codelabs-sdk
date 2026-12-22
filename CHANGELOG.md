@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7
+
+- Build with Gradle 9.9.4, AGP 9.5.3 and Kotlin 2.5.0.
+- Update Play Billing to 9.2.1, LiteRT-LM to 0.21.0, Compose BOM to 2026.12.00, Lifecycle to 2.11.1, Paging to 3.5.3, Coil to 3.7.0 and kotlinx-coroutines to 1.11.0.
+- Read purchased product IDs and auto-renewal from `Purchase.getProductsList()`, replacing the APIs deprecated in Play Billing 9.2.1. Public APIs are unchanged.
+
 ## 0.1.6
 
 - Add pure Kotlin/JVM `analytics-core` with `AnalyticsClient`, `NoOpAnalytics`, `ValidatingAnalyticsClient` (enforcing GA4 event, parameter, screen, and user-property rules without leaking values), and Pro funnel helpers (`logPaywallView`, `logPurchaseClick`, `setProStatus`).

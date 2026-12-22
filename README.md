@@ -1,6 +1,6 @@
 # Codelabs Android Platform
 
-Select the artifacts a host uses. `billing-core` holds store-neutral purchase contracts and durable Lifetime processing. `billing-play` adapts Google Play Billing 9.1.0 for one-time products and subscriptions. The host owns product catalogs, access policy, UI and its verification policy.
+Select the artifacts a host uses. `billing-core` holds store-neutral purchase contracts and durable Lifetime processing. `billing-play` adapts Google Play Billing 9.2.1 for one-time products and subscriptions. The host owns product catalogs, access policy, UI and its verification policy.
 
 Supply an Activity only when starting checkout. A host can acknowledge Lifetime purchases locally or verify purchases on its own server.
 
@@ -10,7 +10,7 @@ Client-only non-consumable hosts can use `queryVerifiedInApp` with a `GooglePlay
 
 `uikit-compose` is an optional Jetpack Compose Material 3 library. It provides reusable controls, layout and feedback components with host-configurable colors, typography and dimensions. See [UI kit integration](docs/uikit-compose.md).
 
-`analytics-core` and `analytics-firebase` (`0.1.6`) provide analytics contracts, GA4 validation, Pro funnel helpers, and an optional Firebase adapter wrapping a host-provided `FirebaseAnalytics` instance. See [Analytics](docs/analytics.md).
+`analytics-core` and `analytics-firebase` (since `0.1.6`) provide analytics contracts, GA4 validation, Pro funnel helpers, and an optional Firebase adapter wrapping a host-provided `FirebaseAnalytics` instance. See [Analytics](docs/analytics.md).
 
 Run `./gradlew test verifyCapabilityBoundaries publishAllPublicationsToCandidateRepository` or use `gradlew.bat` on Windows. Maven artifacts are written to `build/candidate-maven`. Consumers pin group `com.codelabs.platform`, and can opt into composite development.
 

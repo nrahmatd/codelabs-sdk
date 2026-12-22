@@ -1,6 +1,6 @@
 # Analytics
 
-`com.codelabs.platform:analytics-core:0.1.6` is a pure Kotlin/JVM library holding `AnalyticsClient`, `NoOpAnalytics`, `ValidatingAnalyticsClient`, and Pro funnel helpers under `com.codelabs.platform.analytics`. `com.codelabs.platform:analytics-firebase:0.1.6` is an Android AAR (minSdk 24) providing `FirebaseAnalyticsClient` under `com.codelabs.platform.analytics.firebase`.
+`com.codelabs.platform:analytics-core:0.1.7` is a pure Kotlin/JVM library holding `AnalyticsClient`, `NoOpAnalytics`, `ValidatingAnalyticsClient`, and Pro funnel helpers under `com.codelabs.platform.analytics`. `com.codelabs.platform:analytics-firebase:0.1.7` is an Android AAR (minSdk 24) providing `FirebaseAnalyticsClient` under `com.codelabs.platform.analytics.firebase`.
 
 ## Add the dependencies
 
@@ -8,8 +8,8 @@ Publish to the SDK's local Maven repository with `./gradlew :analytics-core:publ
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:analytics-core:0.1.6")
-    releaseImplementation("com.codelabs.platform:analytics-firebase:0.1.6")
+    implementation("com.codelabs.platform:analytics-core:0.1.7")
+    releaseImplementation("com.codelabs.platform:analytics-firebase:0.1.7")
 }
 ```
 

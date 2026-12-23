@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10
+
+- Add Android library `update-play` (`com.codelabs.platform.update.play`, minSdk 24) with `PlayUpdateManager` supporting flexible and immediate Google Play in-app updates, required-update fallback, resume-in-progress handling, and pure decision helpers tested on JVM.
+- Extend `verifyCapabilityBoundaries` so only `update-play` may depend on `com.google.android.play`.
+- Add `docs/in-app-update.md` and update current-version docs to `0.1.10`.
+
 ## 0.1.9
 
 - Add to `uikit-compose`: `CenteredHeaderBar`, `PlaceholderSearchField`, `ToggleChip`, `SegmentedChoiceRow`, `SelectableListItem`, `ContentDialog` and `LinearLoadingBar`.

@@ -12,6 +12,7 @@
 | `uikit-compose` | [Theme and reusable Compose components](uikit-compose.md) | Android and Compose |
 | `analytics-core` | [Analytics contract, GA4 validator, and Pro funnel helpers](analytics.md) | No |
 | `analytics-firebase` | [Firebase Analytics adapter wrapping a host-provided instance](analytics.md) | Android and Firebase |
+| `update-play` | [Lifecycle-aware Google Play flexible and immediate in-app updates](in-app-update.md) | Android and Play |
 
 Generate a local Maven candidate with `gradlew.bat publishAllPublicationsToCandidateRepository`. Point the host at `build/candidate-maven`. An independent consumer can build from the published artifacts alone.
 
@@ -32,3 +33,5 @@ Require an explicit user action before running a device-facing utility. Limit co
 Put the AI runtime AAR only in the host's optional delivery module. Keep domain tools, model catalog, digest verification and private ownership checks in the host. Use `LocalInferenceEngine` for typed inference. A bridge that passes LiteRT tool providers must independently authorize their parameters and scope. Verify the actual runtime on supported devices before exposing a new AI action.
 
 Keep `google-services.json`, the Google Services plugin, Firebase initialization, manifest privacy flags, GA4 custom dimensions/metrics, and Google Play linking in each host app. Attach `analytics-firebase` only to release builds and wrap `NoOpAnalytics` with `ValidatingAnalyticsClient` in debug builds. See [Analytics](analytics.md).
+
+Keep update policy (such as Remote Config parameters), user-facing messages, and activity-close behavior in the host app when using `update-play`. See [In-app updates](in-app-update.md).

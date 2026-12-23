@@ -6,7 +6,7 @@ plugins {
 
 allprojects {
     group = "com.codelabs.platform"
-    version = "0.1.9"
+    version = "0.1.10"
 }
 
 tasks.register("verifyCapabilityBoundaries") {
@@ -18,7 +18,8 @@ tasks.register("verifyCapabilityBoundaries") {
         "ai-runtime-litertlm" to setOf("ai-core"),
         "uikit-compose" to emptySet(),
         "analytics-core" to emptySet(),
-        "analytics-firebase" to setOf("analytics-core")
+        "analytics-firebase" to setOf("analytics-core"),
+        "update-play" to emptySet(),
     )
     doLast {
         for ((name, allowed) in allowedProjectDependencies) {
@@ -31,9 +32,11 @@ tasks.register("verifyCapabilityBoundaries") {
             val forbiddenStore = declared.any { it.group == "com.android.billingclient" }
             val forbiddenRuntime = declared.any { it.group == "com.google.ai.edge.litertlm" }
             val forbiddenFirebase = declared.any { it.group == "com.google.firebase" }
+            val forbiddenAppUpdate = declared.any { it.group == "com.google.android.play" }
             check(!forbiddenStore || name == "billing-play") { "Unexpected Play dependency in $name" }
             check(!forbiddenRuntime || name == "ai-runtime-litertlm") { "Unexpected native dependency in $name" }
             check(!forbiddenFirebase || name == "analytics-firebase") { "Unexpected Firebase dependency in $name" }
+            check(!forbiddenAppUpdate || name == "update-play") { "Unexpected Google Play app-update dependency in $name" }
         }
     }
 }

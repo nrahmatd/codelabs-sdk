@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.12
+
+- Add pure Kotlin/JVM `crash-core` (`com.codelabs.platform.crash`) with `CrashReporter`, `NoOpCrashReporter`, and `ValidatingCrashReporter` (enforcing Firebase Crashlytics 21.1.1 key, log, and user-ID limits, dropping `CancellationException`, and preserving non-fatal throwables without leaking values).
+- Add Android library `crash-firebase` (`com.codelabs.platform.crash.firebase`, minSdk 24) with `FirebaseCrashReporter` wrapping a host-provided `FirebaseCrashlytics` instance, `api` dependency on `firebase-crashlytics` 21.1.1, and an empty manifest.
+- Extend `verifyCapabilityBoundaries` so `com.google.firebase` is allowed only in `analytics-firebase` and `crash-firebase`, and `crash-firebase` depends only on `crash-core`.
+- Add `docs/crashlytics.md` and link it from `README.md` and `docs/consumer-onboarding.md`.
+
 ## 0.1.11
 
 - `update-play`: add two optional `PlayUpdateManager` parameters. `shouldOfferOptionalUpdate` lets the host skip starting a new optional flow, and `onOptionalUpdateDeclined` reports that the user dismissed one. The defaults keep the `0.1.10` behavior. Pass `onRequiredUpdateDeclined` by name: it is no longer the last parameter, so a trailing lambda would bind to `onOptionalUpdateDeclined`.

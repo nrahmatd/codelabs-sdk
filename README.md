@@ -12,8 +12,10 @@ Client-only non-consumable hosts can use `queryVerifiedInApp` with a `GooglePlay
 
 `analytics-core` and `analytics-firebase` (since `0.1.6`) provide analytics contracts, GA4 validation, Pro funnel helpers, and an optional Firebase adapter wrapping a host-provided `FirebaseAnalytics` instance. See [Analytics](docs/analytics.md).
 
+`crash-core` and `crash-firebase` (since `0.1.12`) provide crash-reporting contracts, limit validation, and an optional Firebase Crashlytics adapter wrapping a host-provided `FirebaseCrashlytics` instance. See [Crash reporting](docs/crashlytics.md).
+
 `update-play` (since `0.1.10`) provides `PlayUpdateManager`, a lifecycle-aware adapter for Google Play flexible and immediate in-app updates without exposing Play Core types or user-facing strings. See [In-app updates](docs/in-app-update.md).
 
 Run `./gradlew test verifyCapabilityBoundaries publishAllPublicationsToCandidateRepository` or use `gradlew.bat` on Windows. Maven artifacts are written to `build/candidate-maven`. Consumers pin group `com.codelabs.platform`, and can opt into composite development.
 
-[Consumer onboarding](docs/consumer-onboarding.md) · [Analytics](docs/analytics.md) · [In-app updates](docs/in-app-update.md) · [Runtime and model delivery](docs/runtime-model-delivery.md)
+[Consumer onboarding](docs/consumer-onboarding.md) · [Analytics](docs/analytics.md) · [Crash reporting](docs/crashlytics.md) · [In-app updates](docs/in-app-update.md) · [Runtime and model delivery](docs/runtime-model-delivery.md)

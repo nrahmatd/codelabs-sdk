@@ -22,4 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "codelabs-android-platform"
 include(":billing-core", ":billing-play", ":tool-core", ":ai-core", ":ai-runtime-litertlm")
-include(":uikit-compose", ":analytics-core", ":analytics-firebase", ":update-play")
+include(":uikit-compose", ":analytics-core", ":analytics-firebase", ":crash-core", ":crash-firebase", ":update-play")

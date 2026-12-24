@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- `update-play`: add two optional `PlayUpdateManager` parameters. `shouldOfferOptionalUpdate` lets the host skip starting a new optional flow, and `onOptionalUpdateDeclined` reports that the user dismissed one. The defaults keep the `0.1.10` behavior. Pass `onRequiredUpdateDeclined` by name: it is no longer the last parameter, so a trailing lambda would bind to `onOptionalUpdateDeclined`.
+
 ## 0.1.10
 
 - Add Android library `update-play` (`com.codelabs.platform.update.play`, minSdk 24) with `PlayUpdateManager` supporting flexible and immediate Google Play in-app updates, required-update fallback, resume-in-progress handling, and pure decision helpers tested on JVM.

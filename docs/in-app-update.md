@@ -1,6 +1,6 @@
 # In-app updates
 
-`com.codelabs.platform:update-play:0.1.10` is an Android AAR (minSdk 24) wrapping Google Play In-App Updates behind `PlayUpdateManager` under `com.codelabs.platform.update.play`. It exposes no Play Core types and contains no user-facing text or configuration source.
+`com.codelabs.platform:update-play:0.1.11` is an Android AAR (minSdk 24) wrapping Google Play In-App Updates behind `PlayUpdateManager` under `com.codelabs.platform.update.play`. It exposes no Play Core types and contains no user-facing text or configuration source.
 
 ## Add the dependency
 
@@ -8,7 +8,7 @@ Publish to the SDK's local Maven repository with `./gradlew :update-play:publish
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:update-play:0.1.10")
+    implementation("com.codelabs.platform:update-play:0.1.11")
 }
 ```
 
@@ -39,6 +39,19 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ## Flows
 
 - **Optional update (`isUpdateRequired` returns `false`):** starts Play's **flexible** flow when allowed and never blocks. When the download finishes (through the install listener or on a later `onResume`), `onUpdateDownloaded` receives `completeUpdate`, which restarts the app to install the update.
+- **Skipping or recording an optional offer:** pass `shouldOfferOptionalUpdate` (default `true`) to decide whether a new optional flow may start, and `onOptionalUpdateDeclined` to learn that the user dismissed one. The first is never asked for a required update and never delays a downloaded one; if it throws, the update is offered (`CancellationException` is rethrown). The second does not run when a flow fails. How long to stay quiet after a decline, and where to store it, is up to the host:
+
+```kotlin
+PlayUpdateManager(
+    activity = this,
+    isUpdateRequired = { updatePolicy.isUpdateRequired() },
+    onUpdateDownloaded = { completeUpdate -> showRestartPrompt(completeUpdate) },
+    onRequiredUpdateDeclined = { finish() },
+    shouldOfferOptionalUpdate = { updatePolicy.mayOfferAgain() },
+    onOptionalUpdateDeclined = { updatePolicy.recordDecline() },
+)
+```
+
 - **Required update (`isUpdateRequired` returns `true`):** starts Play's **immediate** flow when allowed, or falls back to **flexible** if immediate is not allowed.
 - **Unavailable update:** if Play reports no available update (offline devices, sideloaded builds, or users outside a staged rollout), the host is never blocked and `isUpdateRequired` is not called.
 - **Update in progress:** Play reports `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS` for immediate updates and for pending or downloading flexible updates. The manager asks `isUpdateRequired` and resumes the immediate flow only when the answer is `true`, immediate is allowed, and the player has not already accepted a flexible flow in this session. Otherwise the download continues untouched.

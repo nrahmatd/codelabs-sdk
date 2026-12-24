@@ -41,12 +41,18 @@ import kotlinx.coroutines.launch
  *   downloaded flexible update.
  * - [onUpdateDownloaded] can run more than once (for example from both the install listener
  *   and [onResume] when a finished download is detected after returning from background).
+ * - [shouldOfferOptionalUpdate] is asked only before starting a new optional flow, never for a
+ *   required update or a downloaded one. An error from it counts as `true`.
+ * - [onOptionalUpdateDeclined] runs when the user dismisses an optional flow, not when a flow
+ *   fails.
  */
 class PlayUpdateManager(
     private val activity: ComponentActivity,
     private val isUpdateRequired: suspend () -> Boolean,
     private val onUpdateDownloaded: (completeUpdate: () -> Unit) -> Unit,
     private val onRequiredUpdateDeclined: () -> Unit,
+    private val shouldOfferOptionalUpdate: suspend () -> Boolean = { true },
+    private val onOptionalUpdateDeclined: () -> Unit = {},
 ) : DefaultLifecycleObserver {
 
     private val manager: AppUpdateManager = AppUpdateManagerFactory.create(activity)
@@ -66,6 +72,7 @@ class PlayUpdateManager(
             }
             FlowResultOutcome.OPTIONAL_DISMISSED -> {
                 Log.d(TAG, "Optional update flow dismissed (resultCode=${result.resultCode})")
+                onOptionalUpdateDeclined()
             }
             FlowResultOutcome.FAILED_ALLOW_CONTINUE -> {
                 Log.w(TAG, "In-app update failed (resultCode=${result.resultCode}); allowing continue")
@@ -135,14 +142,30 @@ class PlayUpdateManager(
                 Log.w(TAG, "isUpdateRequired failed; treating update as optional", t)
                 false
             }
-            launchAction(info, actionFor(info, required, startNewAllowed), required)
+            var action = actionFor(info, required, startNewAllowed)
+            if (activeFlowFor(action, required) == ActiveUpdateFlow.FLEXIBLE_OPTIONAL) {
+                val offerAllowed = isOptionalOfferAllowed()
+                // Decide again: the session can change while the host is being asked.
+                action = actionFor(info, required, startNewAllowed, offerAllowed)
+            }
+            launchAction(info, action, required)
         }
+    }
+
+    private suspend fun isOptionalOfferAllowed(): Boolean = try {
+        shouldOfferOptionalUpdate()
+    } catch (ce: CancellationException) {
+        throw ce
+    } catch (t: Throwable) {
+        Log.w(TAG, "shouldOfferOptionalUpdate failed; offering the update", t)
+        true
     }
 
     private fun actionFor(
         info: AppUpdateInfo,
         updateRequired: Boolean?,
         startNewAllowed: Boolean,
+        optionalOfferAllowed: Boolean = true,
     ): UpdateAction = selectUpdateAction(
         updateAvailability = info.updateAvailability(),
         // The download can finish while the policy is being asked.
@@ -155,6 +178,7 @@ class PlayUpdateManager(
         flowsSuppressed = session.flowsSuppressed,
         flexibleAccepted = session.flexibleAccepted,
         destroyed = !canProceed(),
+        optionalOfferAllowed = optionalOfferAllowed,
     )
 
     private fun launchAction(

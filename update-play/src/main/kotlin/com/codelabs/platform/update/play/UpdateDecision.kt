@@ -35,6 +35,7 @@ internal enum class FlowResultOutcome {
  *
  * @param updateRequired the host's verdict, or `null` when it has not been asked yet.
  * @param startNewAllowed `false` when only an existing update may be continued (`onResume`).
+ * @param optionalOfferAllowed `false` when the host does not want a new optional flow now.
  */
 internal fun selectUpdateAction(
     updateAvailability: Int,
@@ -47,6 +48,7 @@ internal fun selectUpdateAction(
     flowsSuppressed: Boolean,
     flexibleAccepted: Boolean,
     destroyed: Boolean,
+    optionalOfferAllowed: Boolean = true,
 ): UpdateAction {
     if (destroyed) return UpdateAction.NONE
     // Finishing a downloaded update opens no Play flow, so the flow guards below do not apply.
@@ -65,7 +67,7 @@ internal fun selectUpdateAction(
             !flexibleAllowed && !immediateAllowed -> UpdateAction.NONE
             updateRequired == null -> UpdateAction.CHECK_POLICY
             updateRequired && immediateAllowed -> UpdateAction.START_IMMEDIATE
-            flexibleAllowed -> UpdateAction.START_FLEXIBLE
+            flexibleAllowed && (updateRequired || optionalOfferAllowed) -> UpdateAction.START_FLEXIBLE
             else -> UpdateAction.NONE
         }
         else -> UpdateAction.NONE

@@ -34,6 +34,7 @@ class UpdateDecisionTest {
         flowsSuppressed: Boolean = false,
         flexibleAccepted: Boolean = false,
         destroyed: Boolean = false,
+        optionalOfferAllowed: Boolean = true,
     ) = selectUpdateAction(
         updateAvailability = availability,
         installStatus = installStatus,
@@ -45,6 +46,7 @@ class UpdateDecisionTest {
         flowsSuppressed = flowsSuppressed,
         flexibleAccepted = flexibleAccepted,
         destroyed = destroyed,
+        optionalOfferAllowed = optionalOfferAllowed,
     )
 
     @Test
@@ -68,6 +70,33 @@ class UpdateDecisionTest {
         assertEquals(UpdateAction.START_FLEXIBLE, select(available, required = false))
         assertEquals(UpdateAction.START_IMMEDIATE, select(available, required = true))
         assertEquals(UpdateAction.START_FLEXIBLE, select(available, required = true, immediateAllowed = false))
+    }
+
+    @Test
+    fun selectUpdateAction_optionalOfferRefused_startsNoOptionalFlow() {
+        assertEquals(UpdateAction.NONE, select(available, required = false, optionalOfferAllowed = false))
+        // The host is only asked once the policy is known.
+        assertEquals(UpdateAction.CHECK_POLICY, select(available, required = null, optionalOfferAllowed = false))
+    }
+
+    @Test
+    fun selectUpdateAction_optionalOfferRefused_keepsRequiredAndDownloadedUpdates() {
+        assertEquals(
+            UpdateAction.START_IMMEDIATE,
+            select(available, required = true, optionalOfferAllowed = false),
+        )
+        assertEquals(
+            UpdateAction.START_FLEXIBLE,
+            select(available, required = true, immediateAllowed = false, optionalOfferAllowed = false),
+        )
+        assertEquals(
+            UpdateAction.RESUME_IMMEDIATE,
+            select(inProgress, required = true, optionalOfferAllowed = false),
+        )
+        assertEquals(
+            UpdateAction.DELIVER_DOWNLOADED,
+            select(available, required = false, installStatus = downloaded, optionalOfferAllowed = false),
+        )
     }
 
     @Test

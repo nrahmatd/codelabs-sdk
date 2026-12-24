@@ -6,7 +6,7 @@ plugins {
 
 allprojects {
     group = "com.codelabs.platform"
-    version = "0.1.10"
+    version = "0.1.11"
 }
 
 tasks.register("verifyCapabilityBoundaries") {

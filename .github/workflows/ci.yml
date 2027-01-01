@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -21,5 +25,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Test and verify module boundaries
-        run: ./gradlew test verifyCapabilityBoundaries --no-daemon
+          cache: gradle
+      - name: Test, lint and verify module boundaries
+        run: ./gradlew test lint verifyCapabilityBoundaries
+      - name: Publish to a local Maven directory
+        run: ./gradlew publishAllPublicationsToCandidateRepository
+      - name: Build an independent consumer from the published artifacts
+        run: ./gradlew -p samples/jvm-consumer "-PplatformMavenDir=$GITHUB_WORKSPACE/build/candidate-maven" test
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: "**/build/reports/**"
+          retention-days: 7

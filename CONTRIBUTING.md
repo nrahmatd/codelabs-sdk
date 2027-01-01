@@ -7,7 +7,7 @@ Install JDK 17 or newer and the Android SDK (`ANDROID_HOME`, or `sdk.dir` in an 
 ## Tests
 
 ```sh
-./gradlew test verifyCapabilityBoundaries
+./gradlew test lint verifyCapabilityBoundaries
 ```
 
 Changes to `uikit-compose` or `ai-runtime-litertlm` also need `connectedDebugAndroidTest` for that module on a device or emulator. Changes to purchase grant or acknowledgment behavior require repeatable regression tests.
@@ -22,3 +22,10 @@ Changes to `uikit-compose` or `ai-runtime-litertlm` also need `connectedDebugAnd
 ## Pull requests
 
 Keep each pull request focused. Describe the change and how you tested it. Update docs and `CHANGELOG.md` for user-visible changes, and call out breaking API changes. Open an issue first for a new module or a large change. Contributions are accepted under the Apache License 2.0.
+
+## Triage and review
+
+- Issues are labeled `bug` or `enhancement`. Bugs in purchase handling, data loss and security come first.
+- A bug report needs a module, a version and steps to reproduce. Reports without them may be closed after a request for details.
+- Every pull request needs passing CI and a maintainer review before it is merged. Coding agents and reviewers follow [AGENTS.md](AGENTS.md).
+- Releases follow [docs/releasing.md](docs/releasing.md).

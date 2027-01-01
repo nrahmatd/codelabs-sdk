@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove purchase tokens, keys and personal data before you submit.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - billing-core
+        - billing-play
+        - tool-core
+        - ai-core
+        - ai-runtime-litertlm
+        - analytics-core
+        - analytics-firebase
+        - crash-core
+        - crash-firebase
+        - uikit-compose
+        - update-play
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: 0.1.14
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Android version, device, Android Gradle Plugin and Kotlin versions
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal code sample helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include the stack trace if there is one.
+    validations:
+      required: true

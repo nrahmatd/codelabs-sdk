@@ -11,8 +11,8 @@ java {
 }
 
 dependencies {
-    testImplementation("com.codelabs.platform:billing-core:0.1.1")
-    testImplementation("com.codelabs.platform:tool-core:0.1.1")
-    testImplementation("com.codelabs.platform:ai-core:0.1.1")
+    testImplementation("com.codelabs.platform:billing-core:0.1.13")
+    testImplementation("com.codelabs.platform:tool-core:0.1.13")
+    testImplementation("com.codelabs.platform:ai-core:0.1.13")
     testImplementation("junit:junit:4.13.2")
 }

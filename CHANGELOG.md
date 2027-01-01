@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.13
+
+- Packaging and documentation only; no API or behavior changes.
+- License the project under Apache-2.0 and add license, developer and SCM metadata to every published POM.
+- Add contributor, security and conduct documents, issue and pull request templates, and a CI workflow.
+
 ## 0.1.12
 
 - Add pure Kotlin/JVM `crash-core` (`com.codelabs.platform.crash`) with `CrashReporter`, `NoOpCrashReporter`, and `ValidatingCrashReporter` (enforcing Firebase Crashlytics 21.1.1 key, log, and user-ID limits, dropping `CancellationException`, and preserving non-fatal throwables without leaking values).
@@ -60,7 +66,7 @@
 
 - Require a successful durable Lifetime grant write before acknowledging a purchase, including replays after disk write failures.
 
-## 0.1.1
+## 0.1.1 — local candidate
 
 - Update the optional LiteRT-LM runtime to 0.18.1 for the Qwen 2.5 catalog model and build with Kotlin 2.3.21.
 - Keep the Billing, tools, and public inference contracts compatible with 0.1.0.

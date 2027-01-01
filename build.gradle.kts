@@ -6,7 +6,7 @@ plugins {
 
 allprojects {
     group = "com.codelabs.platform"
-    version = "0.1.12"
+    version = "0.1.13"
 }
 
 tasks.register("verifyCapabilityBoundaries") {
@@ -39,6 +39,48 @@ tasks.register("verifyCapabilityBoundaries") {
             check(!forbiddenRuntime || name == "ai-runtime-litertlm") { "Unexpected native dependency in $name" }
             check(!forbiddenFirebase || name == "analytics-firebase" || name == "crash-firebase") { "Unexpected Firebase dependency in $name" }
             check(!forbiddenAppUpdate || name == "update-play") { "Unexpected Google Play app-update dependency in $name" }
+        }
+    }
+}
+
+val pomDescriptions = mapOf(
+    "billing-core" to "Store-neutral purchase models, entitlement resolution and durable lifetime purchase processing",
+    "billing-play" to "Google Play Billing adapter for one-time products and subscriptions",
+    "tool-core" to "User-triggered execution with shared state, cancellation and time limits",
+    "ai-core" to "Inference contracts",
+    "ai-runtime-litertlm" to "LiteRT-LM implementation of the inference contracts for Android",
+    "uikit-compose" to "Jetpack Compose Material 3 theme and components",
+    "analytics-core" to "Analytics contract, GA4 validation and purchase funnel helpers",
+    "analytics-firebase" to "Firebase Analytics adapter",
+    "crash-core" to "Crash-reporting contract and Crashlytics limit validation",
+    "crash-firebase" to "Firebase Crashlytics adapter",
+    "update-play" to "Lifecycle-aware Google Play in-app updates",
+)
+
+subprojects {
+    plugins.withId("maven-publish") {
+        extensions.configure<PublishingExtension> {
+            publications.withType<MavenPublication>().configureEach {
+                pom {
+                    name.set(project.name)
+                    description.set(pomDescriptions.getValue(project.name))
+                    url.set("https://github.com/nrahmatd/codelabs-sdk")
+                    licenses {
+                        license {
+                            name.set("Apache-2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                        }
+                    }
+                    developers {
+                        developer { id.set("nrahmatd") }
+                    }
+                    scm {
+                        url.set("https://github.com/nrahmatd/codelabs-sdk")
+                        connection.set("scm:git:https://github.com/nrahmatd/codelabs-sdk.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/nrahmatd/codelabs-sdk.git")
+                    }
+                }
+            }
         }
     }
 }

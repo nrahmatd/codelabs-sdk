@@ -4,3 +4,9 @@ build/
 local.properties
 .idea/
 *.iml
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*

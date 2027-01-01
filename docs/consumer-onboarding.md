@@ -16,11 +16,11 @@
 | `crash-firebase` | [Firebase Crashlytics adapter wrapping a host-provided instance](crashlytics.md) | Android and Firebase |
 | `update-play` | [Lifecycle-aware Google Play flexible and immediate in-app updates](in-app-update.md) | Android and Play |
 
-Generate a local Maven candidate with `gradlew.bat publishAllPublicationsToCandidateRepository`. Point the host at `build/candidate-maven`. An independent consumer can build from the published artifacts alone.
+Generate a local Maven repository with `./gradlew publishAllPublicationsToCandidateRepository` (`gradlew.bat` on Windows) and point the host at `build/candidate-maven`, as shown in the [README](../README.md#get-it). An independent consumer can build from the published artifacts alone.
 
 For composite development, add `includeBuild("<SDK source directory>")` to the host settings. When the host Android Gradle plugin differs from the SDK default, add `-PcodelabsSdkAgpVersion=<host version>`. Keep normal standalone publication on the SDK default.
 
-The JVM-only sample shows how a future product can resolve just the pure artifacts. Run from the SDK root on Windows:
+The JVM-only sample shows how a product can resolve just the pure artifacts. Run from the SDK root on Windows:
 
 ```powershell
 .\gradlew.bat -p samples/jvm-consumer "-PplatformMavenDir=<absolute candidate-maven path>" test

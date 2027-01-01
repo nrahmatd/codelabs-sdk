@@ -1,24 +1,10 @@
 # Codelabs UI Kit foundation
 
-The Codelabs UI Kit implements this foundation in `0.1.5`. Hosts supply their own branding, navigation, domain states and user-facing copy.
-
-## Review of the current SDK
-
-The optional AAR, Material 3 theme, system font, host-supplied palette, and existing lint and emulator smoke checks are a usable starting point. The following issues affect adoption as a shared design system.
-
-| Priority | Finding | Required change |
-| --- | --- | --- |
-| High | Compact typography reads its sizes from spacing units. `bodyLarge` becomes 14.2 sp and `labelSmall` becomes 8.8 sp, while inputs read a second typography scale. | Use Material roles as the single type scale. Keep font sizes in sp and adapt layout density independently. [Type.kt](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/typography/Type.kt#L81) · [Dimens.kt](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/theme/Dimens.kt#L108) |
-| High | The checkbox removes Material's minimum component size and separates the label from the toggle. The dark default checkmark and fill have 1.46:1 contrast. The tri-state version also keeps its own state after the host changes its input. | Make the whole labeled row one 48 dp toggle target. Accept `ToggleableState` from the caller and use paired `primary` and `onPrimary` roles for the checked state. [CheckBox.kt](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/molecules/checkbox/CheckBox.kt#L41) · [Compose semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics) |
-| High | Hiding a bottom sheet drag handle also hides its title and close control. The top bar back action and sheet close action lack accessible labels. | Keep the heading, dismiss action and handle independent. Use labeled icon buttons and apply the external modifier to the outer component. [BottomSheet.kt](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/templates/dialog/BottomSheet.kt#L59) · [HeaderBar.kt](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/organisms/HeaderBar.kt#L48) |
-| High | Some paging wrappers force-unwrap an exception message and omit an append retry. The OTP key handler treats every key-down as a delete and rejects multi-character paste. | Fix these before those components are adopted. Make loading/error/empty precedence explicit and test keyboard, paste and autofill paths for OTP. [Paging list](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/organisms/wrapper/LazyPagingItems.kt#L110) · [OTP field](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/organisms/textfield/OtpTextField.kt#L89) |
-| Medium | Components still use fixed colors for some production surfaces. The extended Material icons AAR is 35.7 MB in the local dependency cache. | Use semantic roles in component defaults. Keep icons required by the public components and measure the resulting release artifact. [Paging background](../uikit-compose/src/main/java/com/codelabs/platform/uikit/compose/ui/organisms/wrapper/LazyPagingColumnWrapper.kt#L211) · [Dependency catalog](../gradle/libs.versions.toml#L24) |
-
-The findings above describe the pre-foundation audit. Version `0.1.5` separates spacing from type, adopts Material shapes and tested color pairs, and updates the checkbox and sheet. Foundation tests exercise contrast, responsive spacing at 200% font scale, a controlled toggle, the sheet header and a diagnostic component flow. Full TalkBack, keyboard/paste and paging recovery QA are separate from this foundation verification.
+The Codelabs UI Kit implements this foundation since `0.1.5`. Hosts supply their own branding, navigation, domain states and user-facing copy.
 
 ## Color tokens
 
-Use Material 3 `ColorScheme` for standard roles. Add a small, immutable set of success and warning pairs for status feedback. Brand gradients belong to the host. The light primary below replaces `#087DB7` so white button labels have 5.83:1 contrast instead of 4.54:1. Hosts can inject a different scheme through the same token contract.
+Use Material 3 `ColorScheme` for standard roles. Add a small, immutable set of success and warning pairs for status feedback. Brand gradients belong to the host. White labels on the light primary below have 5.83:1 contrast. Hosts can inject a different scheme through the same token contract.
 
 | Container / foreground role | Light | Dark | Contrast light / dark |
 | --- | --- | --- | --- |

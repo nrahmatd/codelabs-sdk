@@ -1,21 +1,144 @@
-# Codelabs Android Platform
+# Codelabs Android Platform SDK
 
-Select the artifacts a host uses. `billing-core` holds store-neutral purchase contracts and durable Lifetime processing. `billing-play` adapts Google Play Billing 9.2.1 for one-time products and subscriptions. The host owns product catalogs, access policy, UI and its verification policy.
+Small, independent Android and Kotlin/JVM libraries for concerns that many apps repeat: Google Play purchases, analytics and crash-reporting contracts, in-app updates, bounded tool execution, on-device inference and Compose UI components. Add only the modules you use. Your app keeps its products, access policy, storage, server rules and user-facing copy.
 
-Supply an Activity only when starting checkout. A host can acknowledge Lifetime purchases locally or verify purchases on its own server.
+## Modules
 
-Client-only non-consumable hosts can use `queryVerifiedInApp` with a `GooglePlayPurchaseSignatureVerifier` initialized from the app's Play Console licensing public key. Callbacks can trigger a refresh. Apply the durable processor to the signed ownership query after checking the app and product binding. Preserve cached ownership on failed queries and recheck when Play becomes available.
+| Module | Type | What it does |
+| --- | --- | --- |
+| `billing-core` | JVM | Store-neutral purchase models, entitlement resolution and durable one-time (lifetime) purchase processing |
+| `billing-play` | Android | Google Play Billing 9.2.1 adapter for one-time products and subscriptions |
+| `tool-core` | JVM | User-triggered execution with shared state, cancellation and time limits |
+| `ai-core` | JVM | Inference contracts |
+| `ai-runtime-litertlm` | Android | LiteRT-LM implementation of the inference contracts |
+| `analytics-core` | JVM | Analytics contract, GA4 validation and purchase funnel helpers |
+| `analytics-firebase` | Android | Firebase Analytics adapter around an instance you provide |
+| `crash-core` | JVM | Crash-reporting contract and Crashlytics limit validation |
+| `crash-firebase` | Android | Firebase Crashlytics adapter around an instance you provide |
+| `uikit-compose` | Android | Jetpack Compose Material 3 theme and components |
+| `update-play` | Android | Lifecycle-aware Google Play flexible and immediate in-app updates |
 
-`tool-core` handles explicit user-authorized execution, shared state, cancellation and deadlines. `ai-core` defines inference contracts. Place `ai-runtime-litertlm` only in an optional Android runtime module. The consuming app manages models, device constraints and domain tools.
+The Maven group is `com.codelabs.platform`.
 
-`uikit-compose` is an optional Jetpack Compose Material 3 library. It provides reusable controls, layout and feedback components with host-configurable colors, typography and dimensions. See [UI kit integration](docs/uikit-compose.md).
+## Requirements
 
-`analytics-core` and `analytics-firebase` (since `0.1.6`) provide analytics contracts, GA4 validation, Pro funnel helpers, and an optional Firebase adapter wrapping a host-provided `FirebaseAnalytics` instance. See [Analytics](docs/analytics.md).
+- JDK 17 or newer. Artifacts target Java 17 bytecode.
+- The SDK builds with Gradle 9.9.4 (wrapper included), Android Gradle Plugin 9.5.3 and Kotlin 2.5.0.
+- Android modules have `minSdk` 24 and `compileSdk` 37.2. An app that consumes the AARs must compile against at least that SDK.
+- An Android SDK, located through `ANDROID_HOME` or `sdk.dir` in an untracked `local.properties`.
 
-`crash-core` and `crash-firebase` (since `0.1.12`) provide crash-reporting contracts, limit validation, and an optional Firebase Crashlytics adapter wrapping a host-provided `FirebaseCrashlytics` instance. See [Crash reporting](docs/crashlytics.md).
+## Get it
 
-`update-play` (since `0.1.10`) provides `PlayUpdateManager`, a lifecycle-aware adapter for Google Play flexible and immediate in-app updates without exposing Play Core types or user-facing strings. See [In-app updates](docs/in-app-update.md).
+The SDK is **not** published to Maven Central, JitPack or any other remote repository. Build it from source in one of two ways.
 
-Run `./gradlew test verifyCapabilityBoundaries publishAllPublicationsToCandidateRepository` or use `gradlew.bat` on Windows. Maven artifacts are written to `build/candidate-maven`. Consumers pin group `com.codelabs.platform`, and can opt into composite development.
+### Option 1: publish to a local Maven directory
 
-[Consumer onboarding](docs/consumer-onboarding.md) · [Analytics](docs/analytics.md) · [Crash reporting](docs/crashlytics.md) · [In-app updates](docs/in-app-update.md) · [Runtime and model delivery](docs/runtime-model-delivery.md)
+```sh
+git clone https://github.com/nrahmatd/codelabs-sdk.git
+cd codelabs-sdk
+./gradlew publishAllPublicationsToCandidateRepository   # Windows: gradlew.bat
+```
+
+The artifacts are written to `build/candidate-maven`. In your app's `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        exclusiveContent {
+            forRepository { maven { url = uri("/path/to/codelabs-sdk/build/candidate-maven") } }
+            filter { includeGroup("com.codelabs.platform") }
+        }
+    }
+}
+```
+
+Then declare what you need:
+
+```kotlin
+dependencies {
+    implementation("com.codelabs.platform:billing-play:0.1.13")
+    implementation("com.codelabs.platform:uikit-compose:0.1.13")
+}
+```
+
+### Option 2: composite build
+
+In your app's `settings.gradle.kts`:
+
+```kotlin
+includeBuild("../codelabs-sdk")
+```
+
+Gradle then substitutes the `com.codelabs.platform` dependencies with the SDK's source modules. If your app uses a different Android Gradle Plugin version, pass `-PcodelabsSdkAgpVersion=<your version>`.
+
+## Examples
+
+Resolve which features a user has (`billing-core`):
+
+```kotlin
+val scope = EntitlementScope(applicationId = "com.example.editor", subject = "local")
+val features = EntitlementResolver.features(
+    scope = scope,
+    alwaysFree = setOf("edit"),
+    grants = listOf(FeatureGrant(scope, setOf("export"), GrantState.VERIFIED)),
+    trustedTimeMillis = null,
+)
+// features == setOf("edit", "export")
+```
+
+Run an operation the user asked for, with a deadline (`tool-core`):
+
+```kotlin
+val executor = ToolExecutor(parallelism = 2)
+val run = executor.start(
+    scope = viewModelScope,
+    request = ToolRequest("example.com", ToolTrigger.USER),
+    timeoutMillis = 5_000,
+    permit = { host -> host.isNotBlank() },
+    execute = { host -> withContext(Dispatchers.IO) { InetAddress.getByName(host).hostAddress } },
+)
+// collect run.state (Running, Succeeded, Failed, Denied, TimedOut, Cancelled); run.cancel() stops it
+```
+
+Show a button with a loading state (`uikit-compose`):
+
+```kotlin
+CodelabsUiKitTheme {
+    PrimaryButton(
+        text = "Continue",
+        loadingText = "Saving",
+        isLoading = submitting,
+        onClick = onSubmit,
+    )
+}
+```
+
+## Build and test
+
+```sh
+./gradlew test verifyCapabilityBoundaries
+./gradlew publishAllPublicationsToCandidateRepository
+```
+
+`verifyCapabilityBoundaries` fails when a module gains a dependency it should not have. Instrumentation tests for `uikit-compose` and `ai-runtime-litertlm` need a device or emulator (`connectedDebugAndroidTest`).
+
+## Documentation
+
+- [Consumer onboarding](docs/consumer-onboarding.md)
+- [Analytics](docs/analytics.md)
+- [Crash reporting](docs/crashlytics.md)
+- [In-app updates](docs/in-app-update.md)
+- [Compose UI kit](docs/uikit-compose.md) and [foundation specification](docs/uikit-foundation.md)
+- [Runtime and model delivery](docs/runtime-model-delivery.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Stability
+
+The SDK is pre-1.0. Public APIs can change between releases; the changelog records what changed. Pin an exact version.
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE).

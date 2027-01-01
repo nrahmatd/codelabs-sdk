@@ -1,8 +1,8 @@
 # Compose UI kit
 
-`com.codelabs.platform:uikit-compose:0.1.12` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
+`com.codelabs.platform:uikit-compose:0.1.13` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
 
-The [foundation specification](uikit-foundation.md) records the SDK review, implemented tokens and checks for consumer apps.
+The [foundation specification](uikit-foundation.md) records the implemented tokens and checks for consumer apps.
 
 ## Add the dependency
 
@@ -10,7 +10,7 @@ Publish to the SDK's local Maven repository with `./gradlew :uikit-compose:publi
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:uikit-compose:0.1.12")
+    implementation("com.codelabs.platform:uikit-compose:0.1.13")
 }
 ```
 
@@ -38,7 +38,7 @@ The packages follow atomic design.
 - `ui.organisms` contains `HeaderBar`, controlled `SearchField`, `ScrollableTabs`, forms, tables and lists.
 - `ui.templates.dialog` contains reusable sheets and dialogs. The host provides pages, user-facing copy, navigation, state and business rules.
 
-The host supplies text, business state, and callbacks. For remote `ImageSource.Url` images, configure Coil 3 with a network fetcher in the host, for example `io.coil-kt.coil3:coil-network-okhttp:3.1.0`, and declare internet access in the host manifest. Drawable sources work with the AAR alone.
+The host supplies text, business state, and callbacks. For remote `ImageSource.Url` images, configure Coil 3 with a network fetcher in the host, for example `io.coil-kt.coil3:coil-network-okhttp:3.7.0`, and declare internet access in the host manifest. Drawable sources work with the AAR alone.
 
 ## Host-controlled inputs and chrome (0.1.9)
 

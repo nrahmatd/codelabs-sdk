@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.14
+
+- `update-play`: require `androidx.fragment` 1.3.6 or newer when Fragment is on the classpath. Play app-update brings 1.0.0, which does not support the Activity Result API. No API changes.
+- Attach the Maven repository and its checksum to tagged GitHub releases.
+- Run lint and an independent consumer build in CI, and compile the JVM examples from the README.
+- Add issue forms, dependency updates and a documented release process.
+
 ## 0.1.13
 
 - Packaging and documentation only; no API or behavior changes.

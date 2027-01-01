@@ -1,6 +1,6 @@
 # Crash reporting
 
-`com.codelabs.platform:crash-core:0.1.13` is a pure Kotlin/JVM library holding `CrashReporter`, `NoOpCrashReporter`, and `ValidatingCrashReporter` under `com.codelabs.platform.crash`. `com.codelabs.platform:crash-firebase:0.1.13` is an Android AAR (minSdk 24) providing `FirebaseCrashReporter` under `com.codelabs.platform.crash.firebase`.
+`com.codelabs.platform:crash-core:0.1.14` is a pure Kotlin/JVM library holding `CrashReporter`, `NoOpCrashReporter`, and `ValidatingCrashReporter` under `com.codelabs.platform.crash`. `com.codelabs.platform:crash-firebase:0.1.14` is an Android AAR (minSdk 24) providing `FirebaseCrashReporter` under `com.codelabs.platform.crash.firebase`.
 
 ## Add the dependencies
 
@@ -8,8 +8,8 @@ Publish to the SDK's local Maven repository with `./gradlew :crash-core:publishA
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:crash-core:0.1.13")
-    releaseImplementation("com.codelabs.platform:crash-firebase:0.1.13")
+    implementation("com.codelabs.platform:crash-core:0.1.14")
+    releaseImplementation("com.codelabs.platform:crash-firebase:0.1.14")
 }
 ```
 

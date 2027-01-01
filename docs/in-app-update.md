@@ -1,6 +1,6 @@
 # In-app updates
 
-`com.codelabs.platform:update-play:0.1.13` is an Android AAR (minSdk 24) wrapping Google Play In-App Updates behind `PlayUpdateManager` under `com.codelabs.platform.update.play`. It exposes no Play Core types and contains no user-facing text or configuration source.
+`com.codelabs.platform:update-play:0.1.14` is an Android AAR (minSdk 24) wrapping Google Play In-App Updates behind `PlayUpdateManager` under `com.codelabs.platform.update.play`. It exposes no Play Core types and contains no user-facing text or configuration source.
 
 ## Add the dependency
 
@@ -8,7 +8,7 @@ Publish to the SDK's local Maven repository with `./gradlew :update-play:publish
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:update-play:0.1.13")
+    implementation("com.codelabs.platform:update-play:0.1.14")
 }
 ```
 

@@ -1,6 +1,6 @@
 # Compose UI kit
 
-`com.codelabs.platform:uikit-compose:0.1.13` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
+`com.codelabs.platform:uikit-compose:0.1.14` is an Android AAR for Compose apps with minSdk 24. Components are under `com.codelabs.platform.uikit.compose`. Shared utilities are under `com.codelabs.platform.uikit.utils`.
 
 The [foundation specification](uikit-foundation.md) records the implemented tokens and checks for consumer apps.
 
@@ -10,7 +10,7 @@ Publish to the SDK's local Maven repository with `./gradlew :uikit-compose:publi
 
 ```kotlin
 dependencies {
-    implementation("com.codelabs.platform:uikit-compose:0.1.13")
+    implementation("com.codelabs.platform:uikit-compose:0.1.14")
 }
 ```
 
